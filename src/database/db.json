@@ -16,5 +16,11 @@
     "nome": "Monitor Ultrawide",
     "preco": 1250,
     "categoria": "Informática"
+  },
+  {
+    "nome": "PS2 FAT SCHP-3901",
+    "preco": 700,
+    "categoria": "videogames",
+    "id": 4
   }
 ]

@@ -20,4 +20,21 @@ async function buscarPorId(id) {
   return produto;
 }
 
-export { buscarTodosProdutos, buscarPorId };
+async function cadastrarProduto(dadosProduto) {
+  const conteudo = await readFile(arquivo);
+  const produtos = JSON.parse(conteudo);
+
+  let novoId = 1;
+
+  if (produtos.length > 0) {
+    novoId = Math.max(...produtos.map(p => p.id)) + 1;
+  }
+
+  const novoProduto = { ...dadosProduto, id: novoId };
+  produtos.push(novoProduto);
+
+  await writeFile(arquivo, JSON.stringify(produtos, null, 2), "utf-8");
+  return novoProduto;
+}
+
+export { buscarTodosProdutos, buscarPorId, cadastrarProduto };
